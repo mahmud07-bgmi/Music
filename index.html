@@ -2,21 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#0a080a">
 <title>❤️‍🩹 Still Healing</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap');
 
 :root{
   --bg:#09080a;
-  --bg2:#130d10;
-  --cream:#f4eee8;
-  --muted:#9c9195;
-  --rose:#c9848d;
-  --rose-dark:#75444f;
-  --glass:rgba(25,18,21,.76);
-  --line:rgba(255,255,255,.12);
+  --bg2:#160d11;
+  --text:#f4eee8;
+  --muted:#a79a9d;
+  --dim:#756b6e;
+  --rose:#d58e99;
+  --rose2:#8a505d;
+  --glass:rgba(24,17,20,.78);
+  --border:rgba(255,255,255,.12);
 }
 
 *{
@@ -32,21 +34,21 @@ html{
 body{
   min-height:100vh;
   overflow-x:hidden;
-  color:var(--cream);
+  color:var(--text);
   font-family:"DM Sans",sans-serif;
   background:
-    radial-gradient(circle at 18% 18%,rgba(170,75,95,.18),transparent 30%),
-    radial-gradient(circle at 82% 72%,rgba(105,57,75,.16),transparent 32%),
-    linear-gradient(145deg,var(--bg),var(--bg2),#080709);
+    radial-gradient(circle at 15% 15%,rgba(173,72,94,.22),transparent 32%),
+    radial-gradient(circle at 85% 75%,rgba(103,55,75,.18),transparent 34%),
+    linear-gradient(145deg,#080709 0%,#150d11 50%,#070608 100%);
 }
 
-/* Grain */
+/* Film grain */
 
-body:before{
+body::before{
   content:"";
   position:fixed;
   inset:0;
-  z-index:100;
+  z-index:999;
   pointer-events:none;
   opacity:.055;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -58,39 +60,37 @@ body:before{
   height:520px;
   border-radius:50%;
   filter:blur(110px);
-  opacity:.14;
   pointer-events:none;
-  animation:ambientMove 13s ease-in-out infinite alternate;
+  opacity:.13;
+  animation:float 13s ease-in-out infinite alternate;
 }
 
-.ambient.one{
-  top:-260px;
-  left:-200px;
-  background:#a64f65;
+.ambient.a{
+  top:-270px;
+  left:-220px;
+  background:#a84862;
 }
 
-.ambient.two{
-  right:-250px;
-  bottom:-220px;
-  background:#68425b;
+.ambient.b{
+  right:-260px;
+  bottom:-230px;
+  background:#75445e;
   animation-delay:-6s;
 }
 
-@keyframes ambientMove{
+@keyframes float{
   to{
-    transform:translate(50px,35px) scale(1.08);
+    transform:translate(55px,40px) scale(1.08);
   }
 }
 
-/* Main */
+/* Layout */
 
 main{
   min-height:100vh;
+  padding:34px 7vw 190px;
   position:relative;
-  padding:34px 7vw 175px;
 }
-
-/* Header */
 
 .topbar{
   display:flex;
@@ -101,9 +101,9 @@ main{
 }
 
 .brand{
-  color:#d6c6c9;
   font-size:10px;
   letter-spacing:.3em;
+  color:#d6c7ca;
   text-transform:uppercase;
 }
 
@@ -113,16 +113,16 @@ main{
   gap:8px;
   color:#81777a;
   font-size:9px;
-  letter-spacing:.18em;
+  letter-spacing:.2em;
   text-transform:uppercase;
 }
 
-.status-dot{
+.dot{
   width:6px;
   height:6px;
   border-radius:50%;
-  background:#c9848d;
-  box-shadow:0 0 14px #c9848d;
+  background:var(--rose);
+  box-shadow:0 0 15px var(--rose);
 }
 
 /* Hero */
@@ -132,26 +132,26 @@ main{
   min-height:680px;
   margin:auto;
   display:grid;
-  grid-template-columns:1fr 390px;
-  gap:65px;
+  grid-template-columns:1fr 400px;
+  gap:60px;
   align-items:center;
-  padding:45px 0 20px;
+  padding:50px 0 20px;
 }
 
 .kicker{
-  color:#997f85;
+  margin-bottom:22px;
+  color:#9c8187;
   font-size:10px;
   letter-spacing:.34em;
   text-transform:uppercase;
-  margin-bottom:22px;
 }
 
 h1{
   font-family:"Cormorant Garamond",serif;
-  font-size:clamp(76px,11vw,145px);
   font-weight:500;
-  line-height:.75;
-  letter-spacing:-.055em;
+  font-size:clamp(76px,11vw,145px);
+  line-height:.74;
+  letter-spacing:-.06em;
 }
 
 h1 span{
@@ -160,27 +160,27 @@ h1 span{
 
 h1 .soft{
   padding-left:44px;
-  color:#a66c76;
+  color:#aa707b;
   font-style:italic;
 }
 
 .intro{
-  max-width:510px;
-  margin-top:35px;
-  color:#a69b9e;
+  max-width:520px;
+  margin-top:38px;
+  color:#a79c9f;
   font-size:14px;
   line-height:1.9;
 }
 
 .quote{
-  max-width:520px;
-  min-height:65px;
+  max-width:530px;
+  min-height:68px;
   margin-top:32px;
   padding-left:18px;
   border-left:1px solid #85545e;
-  color:#d9cccf;
+  color:#d8cbce;
   font-family:"Cormorant Garamond",serif;
-  font-size:20px;
+  font-size:21px;
   font-style:italic;
   line-height:1.35;
   transition:.45s ease;
@@ -191,7 +191,7 @@ h1 .soft{
   transform:translateY(8px);
 }
 
-/* Heart scene */
+/* Heart */
 
 .heart-scene{
   height:470px;
@@ -200,10 +200,7 @@ h1 .soft{
   justify-content:center;
   align-items:center;
   cursor:pointer;
-  transform:translate(
-    var(--mx,0px),
-    var(--my,0px)
-  );
+  transform:translate(var(--mx,0),var(--my,0));
   transition:transform .15s ease-out;
 }
 
@@ -211,28 +208,28 @@ h1 .soft{
   position:absolute;
   width:330px;
   height:330px;
-  border:1px solid rgba(201,132,141,.15);
+  border:1px solid rgba(213,142,153,.15);
   border-radius:50%;
   animation:spin 25s linear infinite;
 }
 
-.orbit:before,
-.orbit:after{
+.orbit::before,
+.orbit::after{
   content:"";
   position:absolute;
   width:5px;
   height:5px;
   border-radius:50%;
-  background:#c9848d;
-  box-shadow:0 0 15px #c9848d;
+  background:var(--rose);
+  box-shadow:0 0 16px var(--rose);
 }
 
-.orbit:before{
+.orbit::before{
   top:16px;
   left:80px;
 }
 
-.orbit:after{
+.orbit::after{
   right:42px;
   bottom:54px;
 }
@@ -243,60 +240,58 @@ h1 .soft{
   }
 }
 
-/* Heart */
-
 .heart{
   width:180px;
   height:165px;
   position:relative;
   transform:rotate(-45deg);
   filter:
-    drop-shadow(0 0 25px rgba(188,105,119,.32))
+    drop-shadow(0 0 25px rgba(188,105,119,.35))
     drop-shadow(0 30px 50px rgba(0,0,0,.7));
-  animation:heartBeat 3.2s ease-in-out infinite;
+  animation:heartbeat 3.2s ease-in-out infinite;
 }
 
-.heart:before,
-.heart:after,
+.heart::before,
+.heart::after,
 .heart-core{
   content:"";
   position:absolute;
-  background:linear-gradient(145deg,#d79ca4,#7b4652 78%);
+  background:linear-gradient(145deg,#dfa5ad,#784550 78%);
 }
 
-.heart:before{
+.heart::before{
   width:180px;
   height:180px;
-  border-radius:50%;
-  top:-90px;
   left:0;
+  top:-90px;
+  border-radius:50%;
 }
 
-.heart:after{
+.heart::after{
   width:180px;
   height:180px;
-  border-radius:50%;
-  top:0;
   left:90px;
+  top:0;
+  border-radius:50%;
 }
 
 .heart-core{
   width:180px;
   height:180px;
-  top:0;
   left:0;
+  top:0;
   z-index:2;
   border-radius:8px 0 8px 0;
 }
 
 .crack{
   position:absolute;
-  z-index:5;
-  left:92px;
-  top:-10px;
+  z-index:6;
   width:8px;
   height:195px;
-  background:#130c0f;
+  left:92px;
+  top:-10px;
+  background:#120b0e;
   transform:rotate(12deg);
   clip-path:polygon(
     50% 0,
@@ -316,19 +311,19 @@ h1 .soft{
 
 .bandage{
   position:absolute;
-  z-index:8;
+  z-index:9;
   width:130px;
   height:44px;
   left:27px;
   top:55px;
-  background:rgba(226,200,182,.9);
-  border:1px solid rgba(255,255,255,.28);
   border-radius:7px;
   transform:rotate(17deg);
+  background:rgba(226,200,182,.92);
+  border:1px solid rgba(255,255,255,.28);
   box-shadow:0 7px 20px rgba(0,0,0,.4);
 }
 
-.bandage:before{
+.bandage::before{
   content:"";
   position:absolute;
   width:32px;
@@ -339,7 +334,7 @@ h1 .soft{
   background:rgba(165,112,108,.3);
 }
 
-@keyframes heartBeat{
+@keyframes heartbeat{
   0%,100%{
     transform:rotate(-45deg) scale(1);
   }
@@ -357,7 +352,7 @@ h1 .soft{
   }
 }
 
-/* Stickers */
+/* Labels */
 
 .sticker{
   position:absolute;
@@ -391,11 +386,11 @@ h1 .soft{
 
 .date{
   position:absolute;
-  bottom:7px;
   left:50%;
+  bottom:7px;
   transform:translateX(-50%);
-  color:#685b5f;
   white-space:nowrap;
+  color:#685b5f;
   font-family:"Cormorant Garamond",serif;
   font-size:13px;
 }
@@ -421,11 +416,11 @@ h1 .soft{
 .memory:hover{
   transform:translateY(-5px);
   background:rgba(255,255,255,.045);
-  border-color:rgba(201,132,141,.24);
+  border-color:rgba(213,142,153,.25);
 }
 
 .memory small{
-  color:#766c70;
+  color:#756b6e;
   font-size:9px;
   letter-spacing:.18em;
   text-transform:uppercase;
@@ -433,7 +428,7 @@ h1 .soft{
 
 .memory p{
   margin-top:16px;
-  color:#c7bcbe;
+  color:#c9bec1;
   font-family:"Cormorant Garamond",serif;
   font-size:19px;
 }
@@ -444,21 +439,21 @@ h1 .soft{
 
 .music-shell{
   position:fixed;
-  z-index:50;
+  z-index:100;
   left:50%;
-  bottom:17px;
-  width:min(720px,calc(100% - 28px));
+  bottom:16px;
+  width:min(760px,calc(100% - 26px));
   transform:translateX(-50%);
 }
 
 .player{
   padding:13px 16px;
-  border:1px solid var(--line);
-  border-radius:18px;
+  border:1px solid var(--border);
+  border-radius:19px;
   background:var(--glass);
-  backdrop-filter:blur(25px) saturate(140%);
-  -webkit-backdrop-filter:blur(25px) saturate(140%);
-  box-shadow:0 18px 60px rgba(0,0,0,.5);
+  backdrop-filter:blur(28px) saturate(140%);
+  -webkit-backdrop-filter:blur(28px) saturate(140%);
+  box-shadow:0 20px 65px rgba(0,0,0,.55);
 }
 
 .player-top{
@@ -474,11 +469,11 @@ h1 .soft{
   display:grid;
   place-items:center;
   border-radius:11px;
+  font-size:18px;
   background:
     radial-gradient(circle at 30% 30%,#e5aab2,transparent 30%),
     linear-gradient(145deg,#53303a,#171014);
   border:1px solid rgba(255,255,255,.1);
-  font-size:18px;
 }
 
 .track{
@@ -490,13 +485,13 @@ h1 .soft{
   overflow:hidden;
   white-space:nowrap;
   text-overflow:ellipsis;
-  color:#e7dfe0;
+  color:#e8dfe1;
   font-size:12px;
 }
 
 .track-state{
   margin-top:5px;
-  color:#756b6e;
+  color:#817579;
   font-size:9px;
   letter-spacing:.15em;
   text-transform:uppercase;
@@ -505,19 +500,19 @@ h1 .soft{
 .controls{
   display:flex;
   align-items:center;
-  gap:5px;
+  gap:4px;
 }
 
 .ctrl{
-  width:35px;
-  height:35px;
+  width:36px;
+  height:36px;
   border:0;
   border-radius:50%;
   background:transparent;
-  color:#cfc4c6;
+  color:#d1c6c8;
   cursor:pointer;
   font-size:14px;
-  transition:.25s ease;
+  transition:.22s ease;
 }
 
 .ctrl:hover{
@@ -526,24 +521,24 @@ h1 .soft{
 }
 
 .ctrl:active{
-  transform:scale(.9);
+  transform:scale(.88);
 }
 
-.ctrl.play{
-  background:#c9848d;
-  color:#160d10;
-  font-size:13px;
+.play{
+  background:#d58e99;
+  color:#180d10;
 }
 
-.ctrl.play:hover{
-  background:#dda0a8;
+.play:hover{
+  background:#e5a2ab;
+  color:#180d10;
 }
 
 .progress{
   height:4px;
   margin-top:12px;
+  border-radius:20px;
   overflow:hidden;
-  border-radius:10px;
   background:rgba(255,255,255,.09);
   cursor:pointer;
 }
@@ -551,30 +546,39 @@ h1 .soft{
 .progress-fill{
   width:0%;
   height:100%;
-  border-radius:10px;
+  border-radius:20px;
   background:linear-gradient(90deg,#80515b,#d1949c);
-  transition:width .15s linear;
 }
 
-/* Hidden YouTube iframe */
+/*
+  Local-file fallback:
+  If the browser cannot initialise the YouTube API,
+  a real YouTube iframe is shown here.
+*/
 
-.youtube-player{
-  position:fixed;
-  width:1px;
-  height:1px;
-  left:-100px;
-  top:-100px;
-  opacity:0;
-  pointer-events:none;
+.youtube-fallback{
+  display:none;
+  width:100%;
+  margin-top:10px;
+  overflow:hidden;
+  border-radius:13px;
+  background:#000;
+  aspect-ratio:16/9;
 }
 
-/* Healing message */
+.youtube-fallback iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+/* Healing */
 
 .heal-message{
   position:fixed;
-  z-index:80;
-  top:50%;
+  z-index:200;
   left:50%;
+  top:50%;
   text-align:center;
   pointer-events:none;
   opacity:0;
@@ -587,13 +591,13 @@ h1 .soft{
   transform:translate(-50%,-50%) scale(1);
 }
 
-.heal-message .big{
+.heal-big{
   font-family:"Cormorant Garamond",serif;
   font-size:clamp(50px,8vw,90px);
   font-style:italic;
 }
 
-.heal-message .small{
+.heal-small{
   margin-top:8px;
   color:#a99398;
   font-size:10px;
@@ -603,7 +607,7 @@ h1 .soft{
 
 .particle{
   position:fixed;
-  z-index:70;
+  z-index:190;
   pointer-events:none;
   font-size:17px;
   animation:particle 1.4s ease-out forwards;
@@ -625,18 +629,18 @@ h1 .soft{
 @media(max-width:800px){
 
   main{
-    padding:25px 20px 160px;
+    padding:25px 20px 175px;
   }
 
   .hero{
     grid-template-columns:1fr;
     gap:20px;
-    padding-top:50px;
+    padding-top:45px;
   }
 
   .heart-scene{
     order:-1;
-    height:330px;
+    height:315px;
   }
 
   .orbit{
@@ -683,16 +687,17 @@ h1 .soft{
     transform:scale(.8);
   }
 
-  .controls{
-    gap:1px;
+  .player{
+    padding:11px;
   }
 
   .ctrl{
     width:30px;
+    height:30px;
   }
 
-  .player{
-    padding:11px;
+  .controls{
+    gap:1px;
   }
 }
 </style>
@@ -700,8 +705,8 @@ h1 .soft{
 
 <body>
 
-<div class="ambient one"></div>
-<div class="ambient two"></div>
+<div class="ambient a"></div>
+<div class="ambient b"></div>
 
 <main>
 
@@ -709,7 +714,7 @@ h1 .soft{
   <div class="brand">ARCHIVE // HEART_001</div>
 
   <div class="status">
-    <span class="status-dot"></span>
+    <span class="dot"></span>
     still healing
   </div>
 </header>
@@ -717,7 +722,7 @@ h1 .soft{
 
 <section class="hero">
 
-  <div class="copy">
+  <div>
 
     <div class="kicker">
       for the ones who stayed soft
@@ -795,26 +800,15 @@ h1 .soft{
 </main>
 
 
-<!-- ========================================================
-     YOUTUBE PLAYER
-     ======================================================== -->
-
-<div class="youtube-player">
-  <div id="ytplayer"></div>
-</div>
-
-
-<!-- Healing interaction -->
+<!-- Healing message -->
 
 <div class="heal-message" id="healMessage">
-  <div class="big">it's okay.</div>
-  <div class="small">you made it this far</div>
+  <div class="heal-big">it's okay.</div>
+  <div class="heal-small">you made it this far</div>
 </div>
 
 
-<!-- ========================================================
-     MUSIC PLAYER
-     ======================================================== -->
+<!-- Music -->
 
 <div class="music-shell">
 
@@ -822,48 +816,31 @@ h1 .soft{
 
     <div class="player-top">
 
-      <div class="album">
-        ❤️‍🩹
-      </div>
+      <div class="album">❤️‍🩹</div>
 
       <div class="track">
 
         <div class="track-name" id="trackName">
-          Loading your memory...
+          One more song...
         </div>
 
         <div class="track-state" id="trackState">
-          CONNECTING
+          TAP PLAY
         </div>
 
       </div>
 
       <div class="controls">
 
-        <button
-          class="ctrl"
-          id="prevBtn"
-          title="Previous"
-          aria-label="Previous"
-        >
+        <button class="ctrl" id="prevBtn" aria-label="Previous">
           ↶
         </button>
 
-        <button
-          class="ctrl play"
-          id="playBtn"
-          title="Play"
-          aria-label="Play"
-        >
+        <button class="ctrl play" id="playBtn" aria-label="Play">
           ▶
         </button>
 
-        <button
-          class="ctrl"
-          id="nextBtn"
-          title="Next"
-          aria-label="Next"
-        >
+        <button class="ctrl" id="nextBtn" aria-label="Next">
           ↷
         </button>
 
@@ -871,15 +848,17 @@ h1 .soft{
 
     </div>
 
-    <div
-      class="progress"
-      id="progress"
-      title="Seek"
-    >
-      <div
-        class="progress-fill"
-        id="progressFill"
-      ></div>
+    <div class="progress" id="progress">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Fallback player for browsers/local files -->
+    <div class="youtube-fallback" id="youtubeFallback">
+      <iframe
+        id="youtubeFrame"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+      </iframe>
     </div>
 
   </div>
@@ -893,7 +872,7 @@ h1 .soft{
    QUOTES
    ========================================================== */
 
-const quotes = [
+const quotes=[
   "“Maybe closure isn't a conversation. Maybe it's finally being okay without one.”",
   "“You can miss someone and still choose yourself.”",
   "“Some people are chapters. Not the whole story.”",
@@ -904,24 +883,21 @@ const quotes = [
   "“You are allowed to outgrow the version of you that stayed.”"
 ];
 
-const quoteEl =
-  document.getElementById("quote");
+let quoteIndex=0;
 
-let quoteIndex = 0;
+setInterval(()=>{
 
-setInterval(() => {
+  const q=document.getElementById("quote");
 
-  quoteEl.classList.add("fade");
+  q.classList.add("fade");
 
-  setTimeout(() => {
+  setTimeout(()=>{
 
-    quoteIndex =
-      (quoteIndex + 1) % quotes.length;
+    quoteIndex=(quoteIndex+1)%quotes.length;
 
-    quoteEl.textContent =
-      quotes[quoteIndex];
+    q.textContent=quotes[quoteIndex];
 
-    quoteEl.classList.remove("fade");
+    q.classList.remove("fade");
 
   },450);
 
@@ -929,90 +905,94 @@ setInterval(() => {
 
 
 /* ==========================================================
-   YOUTUBE MUSIC
+   YOUTUBE CONFIG
    ========================================================== */
 
+const VIDEO_ID="ebZj_nrmH-c";
+
 /*
-  IMPORTANT:
+  Your supplied URL is a YouTube RADIO/MIX URL:
 
-  Your URL contains:
+  https://www.youtube.com/watch?v=ebZj_nrmH-c
+  &list=RDebZj_nrmH-c
+  &start_radio=1
 
-  ebZj_nrmH-c
+  The RD... value is NOT a normal YouTube playlist ID.
 
-  = video ID
-
-  RDebZj_nrmH-c
-
-  = YouTube Radio/Mix ID
-
-  "RD..." IDs are not normal public playlist IDs.
-
-  Therefore the player starts with the supplied video.
-  Previous/Next use YouTube's loaded playlist queue when
-  available, while progress/seek work on the current video.
+  Therefore:
+  - the supplied song is always available
+  - Play/Pause works through YouTube
+  - progress/seek works when the API is available
+  - Previous/Next restart/advance the YouTube queue when supported
+  - local-file fallback opens the real YouTube player
 */
 
-const START_VIDEO =
-  "ebZj_nrmH-c";
+let player=null;
+let playerReady=false;
+let isPlaying=false;
+let apiFailed=false;
 
-let player = null;
-let playerReady = false;
-let isPlaying = false;
+const playBtn=document.getElementById("playBtn");
+const prevBtn=document.getElementById("prevBtn");
+const nextBtn=document.getElementById("nextBtn");
+const trackName=document.getElementById("trackName");
+const trackState=document.getElementById("trackState");
+const progress=document.getElementById("progress");
+const progressFill=document.getElementById("progressFill");
 
-const playBtn =
-  document.getElementById("playBtn");
+let apiTimeout=setTimeout(()=>{
 
-const prevBtn =
-  document.getElementById("prevBtn");
+  if(!playerReady){
 
-const nextBtn =
-  document.getElementById("nextBtn");
+    apiFailed=true;
 
-const trackName =
-  document.getElementById("trackName");
+    showFallback();
 
-const trackState =
-  document.getElementById("trackState");
+  }
 
-const progress =
-  document.getElementById("progress");
-
-const progressFill =
-  document.getElementById("progressFill");
+},7000);
 
 
-/* Load YouTube API */
+/* ==========================================================
+   YOUTUBE API
+   ========================================================== */
 
-window.onYouTubeIframeAPIReady =
-function(){
+window.onYouTubeIframeAPIReady=function(){
 
-  player =
-    new YT.Player(
-      "ytplayer",
-      {
-        width:"1",
-        height:"1",
+  clearTimeout(apiTimeout);
 
-        videoId:START_VIDEO,
+  try{
 
-        playerVars:{
-          autoplay:0,
-          controls:0,
-          disablekb:1,
-          fs:0,
-          iv_load_policy:3,
-          modestbranding:1,
-          playsinline:1,
-          rel:0
-        },
+    player=new YT.Player("ytplayer",{
 
-        events:{
-          onReady:onPlayerReady,
-          onStateChange:onPlayerStateChange,
-          onError:onPlayerError
-        }
+      width:"1",
+      height:"1",
+
+      videoId:VIDEO_ID,
+
+      playerVars:{
+        autoplay:0,
+        controls:0,
+        playsinline:1,
+        rel:0,
+        modestbranding:1,
+        fs:0,
+        iv_load_policy:3
+      },
+
+      events:{
+        onReady:onPlayerReady,
+        onStateChange:onStateChange,
+        onError:onPlayerError
       }
-    );
+
+    });
+
+  }catch(error){
+
+    showFallback();
+
+  }
 
 };
 
@@ -1021,10 +1001,9 @@ function(){
 
 function onPlayerReady(){
 
-  playerReady = true;
+  playerReady=true;
 
-  trackState.textContent =
-    "READY";
+  trackState.textContent="READY";
 
   updateTrackName();
 
@@ -1033,58 +1012,53 @@ function onPlayerReady(){
 }
 
 
-/* State changes */
+/* State */
 
-function onPlayerStateChange(event){
+function onStateChange(event){
 
-  if(event.data === YT.PlayerState.PLAYING){
+  if(event.data===YT.PlayerState.PLAYING){
 
-    isPlaying = true;
+    isPlaying=true;
 
-    playBtn.textContent = "Ⅱ";
+    playBtn.textContent="Ⅱ";
 
-    trackState.textContent =
-      "NOW PLAYING";
-
-    updateTrackName();
-
-  }
-
-  else if(event.data === YT.PlayerState.PAUSED){
-
-    isPlaying = false;
-
-    playBtn.textContent = "▶";
-
-    trackState.textContent =
-      "PAUSED";
-
-  }
-
-  else if(event.data === YT.PlayerState.BUFFERING){
-
-    trackState.textContent =
-      "LOADING...";
-
-  }
-
-  else if(event.data === YT.PlayerState.ENDED){
-
-    isPlaying = false;
-
-    playBtn.textContent = "▶";
-
-    trackState.textContent =
-      "ENDED";
-
-  }
-
-  else if(event.data === YT.PlayerState.CUED){
+    trackState.textContent="NOW PLAYING";
 
     updateTrackName();
 
-    trackState.textContent =
-      "READY";
+  }
+
+  else if(event.data===YT.PlayerState.PAUSED){
+
+    isPlaying=false;
+
+    playBtn.textContent="▶";
+
+    trackState.textContent="PAUSED";
+
+  }
+
+  else if(event.data===YT.PlayerState.BUFFERING){
+
+    trackState.textContent="LOADING...";
+
+  }
+
+  else if(event.data===YT.PlayerState.ENDED){
+
+    isPlaying=false;
+
+    playBtn.textContent="▶";
+
+    trackState.textContent="ENDED";
+
+  }
+
+  else if(event.data===YT.PlayerState.CUED){
+
+    updateTrackName();
+
+    trackState.textContent="READY";
 
   }
 
@@ -1093,121 +1067,169 @@ function onPlayerStateChange(event){
 
 /* Error */
 
-function onPlayerError(event){
+function onPlayerError(){
 
-  console.log(
-    "YouTube error:",
-    event.data
-  );
+  trackState.textContent="OPENING YOUTUBE...";
 
-  trackState.textContent =
-    "YOUTUBE ERROR";
+  showFallback();
 
 }
 
 
 /* ==========================================================
-   PLAY / PAUSE
+   FALLBACK YOUTUBE PLAYER
    ========================================================== */
 
-playBtn.addEventListener(
-  "click",
-  function(){
+function showFallback(){
 
-    if(!playerReady || !player)
-      return;
+  const box=document.getElementById("youtubeFallback");
+  const frame=document.getElementById("youtubeFrame");
 
-    if(isPlaying){
+  if(box.style.display==="block")
+    return;
 
-      player.pauseVideo();
+  /*
+    Real YouTube HTTPS embed.
+    This is especially useful when index.html is opened
+    directly from a phone file manager/content:// URL.
+  */
 
-    }else{
+  frame.src=
+    "https://www.youtube.com/embed/"+
+    VIDEO_ID+
+    "?autoplay=0"+
+    "&playsinline=1"+
+    "&rel=0"+
+    "&modestbranding=1";
 
-      player.playVideo();
+  box.style.display="block";
 
-    }
+  trackName.textContent="YouTube player";
+
+  trackState.textContent="USE YOUTUBE CONTROLS";
+
+}
+
+
+/* ==========================================================
+   PLAY
+   ========================================================== */
+
+playBtn.addEventListener("click",()=>{
+
+  if(apiFailed){
+
+    /*
+      User gesture directly loads YouTube.
+      This works even when the HTML file is opened locally.
+    */
+
+    showFallback();
+
+    const frame=document.getElementById("youtubeFrame");
+
+    frame.src=
+      "https://www.youtube.com/embed/"+
+      VIDEO_ID+
+      "?autoplay=1"+
+      "&playsinline=1"+
+      "&rel=0"+
+      "&modestbranding=1";
+
+    trackState.textContent="PLAYING ON YOUTUBE";
+
+    return;
+  }
+
+  if(!playerReady||!player)
+    return;
+
+  if(isPlaying){
+
+    player.pauseVideo();
+
+  }else{
+
+    player.playVideo();
 
   }
-);
+
+});
 
 
 /* ==========================================================
    PREVIOUS
    ========================================================== */
 
-prevBtn.addEventListener(
-  "click",
-  function(){
+prevBtn.addEventListener("click",()=>{
 
-    if(!playerReady || !player)
-      return;
+  if(!playerReady||!player){
 
-    /*
-      If user is several seconds into the current song,
-      previous behaves as restart.
-    */
+    showFallback();
 
-    let current = 0;
-
-    try{
-      current =
-        player.getCurrentTime();
-    }catch(e){}
-
-    if(current > 3){
-
-      player.seekTo(0,true);
-
-      return;
-
-    }
-
-    /*
-      If YouTube has a playlist queue, move backward.
-    */
-
-    try{
-
-      player.previousVideo();
-
-    }catch(e){
-
-      player.seekTo(0,true);
-
-    }
+    return;
 
   }
-);
+
+  try{
+
+    const current=player.getCurrentTime();
+
+    /*
+      Previous behaviour:
+      if song has already played > 3 sec,
+      restart it.
+    */
+
+    if(current>3){
+
+      player.seekTo(0,true);
+
+      return;
+
+    }
+
+    /*
+      If YouTube has an available queue,
+      request previous.
+    */
+
+    player.previousVideo();
+
+  }catch(error){
+
+    player.seekTo(0,true);
+
+  }
+
+});
 
 
 /* ==========================================================
    NEXT
    ========================================================== */
 
-nextBtn.addEventListener(
-  "click",
-  function(){
+nextBtn.addEventListener("click",()=>{
 
-    if(!playerReady || !player)
-      return;
+  if(!playerReady||!player){
 
-    try{
+    showFallback();
 
-      player.nextVideo();
-
-    }catch(e){
-
-      /*
-        No playlist available.
-        Restart the supplied track instead.
-      */
-
-      player.seekTo(0,true);
-
-    }
+    return;
 
   }
-);
+
+  try{
+
+    player.nextVideo();
+
+  }catch(error){
+
+    player.seekTo(0,true);
+
+  }
+
+});
 
 
 /* ==========================================================
@@ -1216,40 +1238,301 @@ nextBtn.addEventListener(
 
 function updateTrackName(){
 
-  if(
-    !playerReady ||
-    !player
-  )
+  if(!playerReady||!player)
     return;
 
   try{
 
-    const data =
-      player.getVideoData();
+    const data=player.getVideoData();
 
-    if(
-      data &&
-      data.title
-    ){
+    if(data&&data.title){
 
-      trackName.textContent =
-        data.title;
+      trackName.textContent=data.title;
 
     }else{
 
-      trackName.textContent =
-        "Still healing";
+      trackName.textContent="Still healing";
 
     }
 
-  }catch(e){
+  }catch(error){
 
-    trackName.textContent =
-      "Still healing";
+    trackName.textContent="Still healing";
 
   }
 
 }
 
 
-/* ==============================================
+/* ==========================================================
+   REAL PROGRESS
+   ========================================================== */
+
+function updateProgress(){
+
+  if(playerReady&&player){
+
+    try{
+
+      const duration=player.getDuration();
+      const current=player.getCurrentTime();
+
+      if(
+        duration>0&&
+        isFinite(duration)&&
+        isFinite(current)
+      ){
+
+        const percent=
+          (current/duration)*100;
+
+        progressFill.style.width=
+          Math.max(
+            0,
+            Math.min(100,percent)
+          )+"%";
+
+      }
+
+    }catch(error){}
+
+  }
+
+  requestAnimationFrame(updateProgress);
+
+}
+
+
+/* ==========================================================
+   SEEK
+   ========================================================== */
+
+progress.addEventListener("click",event=>{
+
+  if(!playerReady||!player)
+    return;
+
+  const rect=
+    progress.getBoundingClientRect();
+
+  const percentage=
+    Math.max(
+      0,
+      Math.min(
+        1,
+        (event.clientX-rect.left)/rect.width
+      )
+    );
+
+  try{
+
+    const duration=player.getDuration();
+
+    if(duration>0){
+
+      player.seekTo(
+        duration*percentage,
+        true
+      );
+
+    }
+
+  }catch(error){}
+
+});
+
+
+/* ==========================================================
+   HEART INTERACTION
+   ========================================================== */
+
+const healMessage=
+  document.getElementById("healMessage");
+
+function createParticles(){
+
+  const symbols=[
+    "♡",
+    "✦",
+    "·",
+    "❤️‍🩹",
+    "✧"
+  ];
+
+  for(let i=0;i<18;i++){
+
+    const p=
+      document.createElement("div");
+
+    p.className="particle";
+
+    p.textContent=
+      symbols[
+        Math.floor(
+          Math.random()*symbols.length
+        )
+      ];
+
+    p.style.left=
+      (50+(Math.random()-.5)*18)+"%";
+
+    p.style.top=
+      (50+(Math.random()-.5)*18)+"%";
+
+    p.style.setProperty(
+      "--x",
+      ((Math.random()-.5)*320)+"px"
+    );
+
+    p.style.setProperty(
+      "--y",
+      ((Math.random()-.5)*320)+"px"
+    );
+
+    document.body.appendChild(p);
+
+    setTimeout(
+      ()=>p.remove(),
+      1500
+    );
+
+  }
+
+}
+
+function heal(){
+
+  healMessage.classList.add("show");
+
+  createParticles();
+
+  setTimeout(
+    ()=>{
+      healMessage.classList.remove("show");
+    },
+    1500
+  );
+
+}
+
+document
+  .getElementById("heartScene")
+  .addEventListener(
+    "click",
+    heal
+  );
+
+
+/* Keyboard H */
+
+document.addEventListener("keydown",event=>{
+
+  if(
+    event.target.tagName==="INPUT"||
+    event.target.tagName==="TEXTAREA"
+  )
+    return;
+
+  if(
+    event.key.toLowerCase()==="h"
+  ){
+
+    heal();
+
+  }
+
+});
+
+
+/* ==========================================================
+   MOUSE PARALLAX
+   ========================================================== */
+
+document.addEventListener("mousemove",e=>{
+
+  const x=
+    (e.clientX/window.innerWidth-.5)*10;
+
+  const y=
+    (e.clientY/window.innerHeight-.5)*10;
+
+  const scene=
+    document.querySelector(".heart-scene");
+
+  if(scene){
+
+    scene.style.setProperty(
+      "--mx",
+      x+"px"
+    );
+
+    scene.style.setProperty(
+      "--my",
+      y+"px"
+    );
+
+  }
+
+});
+
+
+/* ==========================================================
+   TITLE
+   ========================================================== */
+
+const titles=[
+  "❤️‍🩹 still healing.",
+  "❤️‍🩹 one more song.",
+  "❤️‍🩹 you're okay.",
+  "❤️‍🩹 memories.exe"
+];
+
+let titleIndex=0;
+
+setInterval(()=>{
+
+  titleIndex=
+    (titleIndex+1)%titles.length;
+
+  document.title=
+    titles[titleIndex];
+
+},3200);
+
+
+/* ==========================================================
+   LOAD YOUTUBE API
+   ========================================================== */
+
+(function(){
+
+  const script=
+    document.createElement("script");
+
+  script.src=
+    "https://www.youtube.com/iframe_api";
+
+  script.async=true;
+
+  document.head.appendChild(script);
+
+})();
+
+</script>
+
+<!-- Hidden API target -->
+<div
+  id="ytplayer"
+  style="
+    position:fixed;
+    width:1px;
+    height:1px;
+    left:-100px;
+    top:-100px;
+    opacity:0;
+    pointer-events:none;
+  ">
+</div>
+
+</body>
+</html>
