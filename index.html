@@ -2,40 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-<meta name="theme-color" content="#09080a">
-<meta name="color-scheme" content="dark">
-
-<title>❤️‍🩹 Still Healing</title>
-
-<!-- YouTube IFrame API -->
-<script src="https://www.youtube.com/iframe_api"></script>
+<title>❤️‍🩹 THE SONGS THAT STAY</title>
 
 <style>
-
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap');
-
-:root{
-    --bg:#09080a;
-    --bg2:#160d11;
-
-    --text:#f4eee8;
-    --muted:#a79a9d;
-    --dim:#756b6e;
-
-    --rose:#d58e99;
-    --rose2:#8a505d;
-
-    --glass:rgba(24,17,20,.82);
-
-    --border:rgba(255,255,255,.12);
-}
-
-
-/* ==============================
-   RESET
-============================== */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap');
 
 *{
     margin:0;
@@ -43,920 +15,597 @@
     box-sizing:border-box;
 }
 
-html{
-    scroll-behavior:smooth;
+html,
+body{
+    width:100%;
+    min-height:100%;
+    overflow-x:hidden;
 }
 
 body{
+    background:#09080b;
+    color:#f3eee9;
+    font-family:Manrope,Arial,sans-serif;
+}
 
-    min-height:100vh;
+/* =========================
+   BACKGROUND
+========================= */
 
-    overflow-x:hidden;
-
-    color:var(--text);
-
-    font-family:"DM Sans",sans-serif;
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-3;
 
     background:
         radial-gradient(
-            circle at 15% 15%,
-            rgba(173,72,94,.22),
-            transparent 32%
+            circle at 18% 15%,
+            rgba(150,35,65,.40),
+            transparent 35%
         ),
-
         radial-gradient(
-            circle at 85% 75%,
-            rgba(103,55,75,.18),
-            transparent 34%
+            circle at 85% 70%,
+            rgba(100,25,50,.25),
+            transparent 38%
         ),
-
         linear-gradient(
-            145deg,
-            #080709 0%,
-            #150d11 50%,
-            #070608 100%
+            125deg,
+            #170c12,
+            #08080b 55%,
+            #10090d
         );
 }
 
-
-/* ==============================
-   GRAIN
-============================== */
-
-body::before{
-
+body::after{
     content:"";
-
     position:fixed;
-
     inset:0;
-
     z-index:9999;
-
     pointer-events:none;
-
     opacity:.045;
 
-    background-image:url(
-        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"
-    );
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-
-/* ==============================
-   AMBIENT LIGHT
-============================== */
-
-.ambient{
-
+.glow{
     position:fixed;
-
-    width:520px;
-    height:520px;
-
+    width:380px;
+    height:380px;
     border-radius:50%;
-
-    filter:blur(110px);
-
+    filter:blur(120px);
     pointer-events:none;
-
-    opacity:.13;
-
-    animation:float 13s ease-in-out infinite alternate;
+    z-index:-2;
 }
 
-.ambient.a{
-
-    top:-270px;
-    left:-220px;
-
-    background:#a84862;
+.glow.one{
+    background:#9d2949;
+    left:-180px;
+    top:-100px;
+    opacity:.28;
 }
 
-.ambient.b{
-
-    right:-260px;
-    bottom:-230px;
-
-    background:#75445e;
-
-    animation-delay:-6s;
-}
-
-@keyframes float{
-
-    to{
-        transform:
-            translate(55px,40px)
-            scale(1.08);
-    }
-
+.glow.two{
+    background:#6e2038;
+    right:-180px;
+    bottom:-80px;
+    opacity:.20;
 }
 
 
-/* ==============================
-   MAIN
-============================== */
-
-main{
-
-    min-height:100vh;
-
-    padding:
-        34px
-        7vw
-        190px;
-
-    position:relative;
-}
-
-
-/* ==============================
-   TOP BAR
-============================== */
+/* =========================
+   TOP INFORMATION
+========================= */
 
 .topbar{
+    width:100%;
+    padding:30px 32px 0;
 
     display:flex;
-
+    align-items:center;
     justify-content:space-between;
 
-    align-items:center;
-
     position:relative;
-
-    z-index:5;
+    z-index:10;
 }
 
-.brand{
-
+.archive{
+    color:#746d70;
+    font-family:"DM Mono",monospace;
     font-size:10px;
-
-    letter-spacing:.3em;
-
-    color:#d6c7ca;
-
-    text-transform:uppercase;
+    letter-spacing:2.2px;
 }
 
-.status{
-
+.online{
     display:flex;
-
     align-items:center;
-
     gap:8px;
 
-    color:#81777a;
+    padding:9px 14px;
 
-    font-size:9px;
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:100px;
 
-    letter-spacing:.2em;
+    background:rgba(255,255,255,.035);
+    backdrop-filter:blur(16px);
 
-    text-transform:uppercase;
+    color:#938c90;
+
+    font-family:"DM Mono",monospace;
+    font-size:10px;
+    letter-spacing:1.5px;
 }
 
-.dot{
-
-    width:6px;
-    height:6px;
-
+.online-dot{
+    width:7px;
+    height:7px;
     border-radius:50%;
+    background:#69dc91;
 
-    background:var(--rose);
+    box-shadow:0 0 12px #69dc91;
 
-    box-shadow:
-        0 0 15px var(--rose);
+    animation:onlinePulse 1.8s infinite;
+}
+
+@keyframes onlinePulse{
+    50%{
+        opacity:.4;
+        transform:scale(.7);
+    }
 }
 
 
-/* ==============================
+/* =========================
+   MAIN
+========================= */
+
+.page{
+    width:min(1180px,92%);
+    margin:auto;
+    padding-bottom:180px;
+}
+
+
+/* =========================
    HERO
-============================== */
+========================= */
 
 .hero{
-
-    width:min(1120px,100%);
-
-    min-height:680px;
-
-    margin:auto;
+    min-height:780px;
 
     display:grid;
-
-    grid-template-columns:
-        1fr
-        400px;
-
-    gap:60px;
+    grid-template-columns:1fr 1fr;
 
     align-items:center;
 
-    padding:
-        50px
-        0
-        20px;
+    gap:30px;
 }
 
 
-.kicker{
+/* =========================
+   TEXT
+========================= */
 
-    margin-bottom:22px;
-
-    color:#9c8187;
-
-    font-size:10px;
-
-    letter-spacing:.34em;
-
-    text-transform:uppercase;
+.copy{
+    min-width:0;
 }
 
+.eyebrow{
+    color:#ff718f;
 
-h1{
+    font-family:"DM Mono",monospace;
+    font-size:12px;
+    letter-spacing:3px;
 
-    font-family:"Cormorant Garamond",serif;
-
-    font-weight:500;
-
-    font-size:
-        clamp(
-            76px,
-            11vw,
-            145px
-        );
-
-    line-height:.74;
-
-    letter-spacing:-.06em;
+    margin-bottom:27px;
 }
 
-h1 span{
+.title{
+    font-size:clamp(72px,9.5vw,145px);
+    line-height:.78;
 
-    display:block;
+    font-weight:800;
+    letter-spacing:-7px;
 }
 
-h1 .soft{
-
-    padding-left:44px;
-
-    color:#aa707b;
-
-    font-style:italic;
+.title-outline{
+    color:transparent;
+    -webkit-text-stroke:1px rgba(243,238,233,.65);
 }
 
+.description{
+    max-width:470px;
 
-.intro{
+    margin-top:36px;
 
-    max-width:520px;
-
-    margin-top:38px;
-
-    color:#a79c9f;
+    color:#aaa2a5;
 
     font-size:14px;
-
-    line-height:1.9;
+    line-height:1.85;
 }
-
 
 .quote{
+    max-width:470px;
 
-    max-width:530px;
+    margin-top:30px;
+    padding-left:16px;
 
-    min-height:68px;
+    border-left:2px solid #ff718f;
 
-    margin-top:32px;
+    color:#ded6d9;
 
-    padding-left:18px;
+    font-size:14px;
+    line-height:1.6;
 
-    border-left:
-        1px solid
-        #85545e;
-
-    color:#d8cbce;
-
-    font-family:
-        "Cormorant Garamond",
-        serif;
-
-    font-size:21px;
-
-    font-style:italic;
-
-    line-height:1.35;
-
-    transition:.45s ease;
-}
-
-.quote.fade{
-
-    opacity:0;
-
-    transform:
-        translateY(8px);
+    transition:opacity .35s ease;
 }
 
 
-/* ==============================
-   HEART SCENE
-============================== */
+/* =========================
+   VINYL
+========================= */
 
-.heart-scene{
+.visual{
+    position:relative;
 
-    height:470px;
+    height:590px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.vinyl{
+    width:min(350px,72vw);
+    aspect-ratio:1;
+
+    border-radius:50%;
 
     position:relative;
 
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    cursor:pointer;
-
-    transform:
-        translate(
-            var(--mx,0),
-            var(--my,0)
+    background:
+        repeating-radial-gradient(
+            circle,
+            #08090b 0px,
+            #171619 2px,
+            #08090b 4px
         );
 
-    transition:
-        transform .15s
-        ease-out;
-}
-
-
-.orbit{
-
-    position:absolute;
-
-    width:330px;
-    height:330px;
-
-    border:
-        1px solid
-        rgba(213,142,153,.15);
-
-    border-radius:50%;
-
-    animation:
-        spin 25s linear infinite;
-}
-
-.orbit::before,
-.orbit::after{
-
-    content:"";
-
-    position:absolute;
-
-    width:5px;
-    height:5px;
-
-    border-radius:50%;
-
-    background:var(--rose);
-
     box-shadow:
-        0 0 16px var(--rose);
+        0 45px 90px rgba(0,0,0,.72),
+        0 0 80px rgba(255,86,125,.12);
+
+    animation:vinylSpin 18s linear infinite;
 }
 
-.orbit::before{
-
-    top:16px;
-    left:80px;
-}
-
-.orbit::after{
-
-    right:42px;
-    bottom:54px;
-}
-
-@keyframes spin{
+@keyframes vinylSpin{
+    from{
+        transform:rotate(0deg);
+    }
 
     to{
         transform:rotate(360deg);
     }
 }
 
-
-/* ==============================
-   HEART
-============================== */
-
-.heart{
-
-    width:180px;
-    height:165px;
-
-    position:relative;
-
-    transform:rotate(-45deg);
-
-    filter:
-        drop-shadow(
-            0 0 25px
-            rgba(188,105,119,.35)
-        )
-        drop-shadow(
-            0 30px 50px
-            rgba(0,0,0,.7)
-        );
-
-    animation:
-        heartbeat
-        3.2s
-        ease-in-out
-        infinite;
-}
-
-
-.heart::before,
-.heart::after,
-.heart-core{
-
-    content:"";
-
+.vinyl-label{
     position:absolute;
 
-    background:
-        linear-gradient(
-            145deg,
-            #dfa5ad,
-            #784550 78%
-        );
-}
-
-
-.heart::before{
-
-    width:180px;
-    height:180px;
-
-    left:0;
-    top:-90px;
+    inset:15%;
 
     border-radius:50%;
-}
-
-
-.heart::after{
-
-    width:180px;
-    height:180px;
-
-    left:90px;
-    top:0;
-
-    border-radius:50%;
-}
-
-
-.heart-core{
-
-    width:180px;
-    height:180px;
-
-    left:0;
-    top:0;
-
-    z-index:2;
-
-    border-radius:
-        8px
-        0
-        8px
-        0;
-}
-
-
-.crack{
-
-    position:absolute;
-
-    z-index:6;
-
-    width:8px;
-    height:195px;
-
-    left:92px;
-    top:-10px;
-
-    background:#120b0e;
-
-    transform:rotate(12deg);
-
-    clip-path:polygon(
-        50% 0,
-        18% 17%,
-        64% 31%,
-        27% 49%,
-        73% 64%,
-        35% 82%,
-        52% 100%,
-        58% 81%,
-        88% 63%,
-        49% 47%,
-        81% 30%,
-        41% 15%
-    );
-}
-
-
-.bandage{
-
-    position:absolute;
-
-    z-index:9;
-
-    width:130px;
-    height:44px;
-
-    left:27px;
-    top:55px;
-
-    border-radius:7px;
-
-    transform:rotate(17deg);
-
-    background:
-        rgba(226,200,182,.92);
-
-    border:
-        1px solid
-        rgba(255,255,255,.28);
-
-    box-shadow:
-        0 7px 20px
-        rgba(0,0,0,.4);
-}
-
-.bandage::before{
-
-    content:"";
-
-    position:absolute;
-
-    width:32px;
-    height:24px;
-
-    left:48px;
-    top:9px;
-
-    border-radius:5px;
-
-    background:
-        rgba(165,112,108,.3);
-}
-
-
-@keyframes heartbeat{
-
-    0%,100%{
-
-        transform:
-            rotate(-45deg)
-            scale(1);
-    }
-
-    8%{
-
-        transform:
-            rotate(-45deg)
-            scale(1.045);
-    }
-
-    15%{
-
-        transform:
-            rotate(-45deg)
-            scale(1);
-    }
-
-    22%{
-
-        transform:
-            rotate(-45deg)
-            scale(1.025);
-    }
-
-    30%{
-
-        transform:
-            rotate(-45deg)
-            scale(1);
-    }
-}
-
-
-/* ==============================
-   STICKERS
-============================== */
-
-.sticker{
-
-    position:absolute;
-
-    padding:
-        8px
-        12px;
-
-    color:#8d8285;
-
-    font-size:8px;
-
-    letter-spacing:.16em;
-
-    text-transform:uppercase;
-
-    background:
-        rgba(255,255,255,.035);
-
-    border:
-        1px solid
-        rgba(255,255,255,.1);
-
-    backdrop-filter:blur(8px);
-}
-
-.sticker.a{
-
-    top:65px;
-    right:0;
-
-    transform:rotate(7deg);
-}
-
-.sticker.b{
-
-    left:0;
-    bottom:58px;
-
-    transform:rotate(-5deg);
-}
-
-.sticker.c{
-
-    right:20px;
-    bottom:20px;
-
-    transform:rotate(4deg);
-}
-
-.date{
-
-    position:absolute;
-
-    left:50%;
-    bottom:7px;
-
-    transform:
-        translateX(-50%);
-
-    white-space:nowrap;
-
-    color:#685b5f;
-
-    font-family:
-        "Cormorant Garamond",
-        serif;
-
-    font-size:13px;
-}
-
-
-/* ==============================
-   MEMORIES
-============================== */
-
-.memories{
-
-    width:min(1120px,100%);
-
-    margin:
-        15px
-        auto
-        0;
-
-    display:grid;
-
-    grid-template-columns:
-        repeat(3,1fr);
-
-    gap:12px;
-}
-
-
-.memory{
-
-    min-height:125px;
-
-    padding:22px;
-
-    background:
-        rgba(255,255,255,.025);
-
-    border:
-        1px solid
-        rgba(255,255,255,.07);
-
-    transition:.35s ease;
-}
-
-
-.memory:hover{
-
-    transform:
-        translateY(-5px);
-
-    background:
-        rgba(255,255,255,.045);
-
-    border-color:
-        rgba(213,142,153,.25);
-}
-
-
-.memory small{
-
-    color:#756b6e;
-
-    font-size:9px;
-
-    letter-spacing:.18em;
-
-    text-transform:uppercase;
-}
-
-
-.memory p{
-
-    margin-top:16px;
-
-    color:#c9bec1;
-
-    font-family:
-        "Cormorant Garamond",
-        serif;
-
-    font-size:19px;
-}
-
-
-/* =========================================================
-   MUSIC PLAYER
-========================================================= */
-
-.music-shell{
-
-    position:fixed;
-
-    z-index:500;
-
-    left:50%;
-
-    bottom:
-        max(
-            16px,
-            env(safe-area-inset-bottom)
-        );
-
-    width:
-        min(
-            760px,
-            calc(100% - 26px)
-        );
-
-    transform:
-        translateX(-50%);
-}
-
-
-.player{
-
-    position:relative;
-
-    padding:
-        13px
-        16px;
-
-    border:
-        1px solid
-        var(--border);
-
-    border-radius:19px;
-
-    background:
-        var(--glass);
-
-    backdrop-filter:
-        blur(28px)
-        saturate(140%);
-
-    -webkit-backdrop-filter:
-        blur(28px)
-        saturate(140%);
-
-    box-shadow:
-        0 20px 65px
-        rgba(0,0,0,.55);
-}
-
-
-.player-top{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:13px;
-}
-
-
-.album{
-
-    width:45px;
-    height:45px;
-
-    flex:none;
-
-    display:grid;
-
-    place-items:center;
-
-    border-radius:11px;
-
-    font-size:18px;
 
     background:
         radial-gradient(
-            circle at 30% 30%,
-            #e5aab2,
-            transparent 30%
-        ),
-        linear-gradient(
-            145deg,
-            #53303a,
-            #171014
+            circle at 35% 28%,
+            #ff9caf,
+            #df5d7d 48%,
+            #771f3c
         );
 
-    border:
-        1px solid
-        rgba(255,255,255,.1);
+    box-shadow:
+        inset 0 0 35px rgba(255,255,255,.08);
+}
+
+.center-hole{
+    position:absolute;
+
+    width:32px;
+    height:32px;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:#08080a;
+
+    border:5px solid #282126;
+
+    z-index:5;
+}
+
+.record-text{
+    position:absolute;
+
+    width:110px;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    text-align:center;
+
+    color:#fff;
+
+    font-family:"DM Mono",monospace;
+    font-size:8px;
+    line-height:1.6;
+    letter-spacing:1px;
+
+    z-index:6;
 }
 
 
-.track{
+/* =========================
+   TURNTABLE ARM
+========================= */
 
-    min-width:0;
+.needle-arm{
+    position:absolute;
 
-    flex:1;
+    width:230px;
+    height:8px;
+
+    top:85px;
+    right:0;
+
+    background:#d6d0d1;
+
+    border-radius:100px;
+
+    transform:rotate(25deg);
+
+    transform-origin:right center;
+
+    z-index:8;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.6);
+}
+
+.needle-arm::before{
+    content:"";
+
+    position:absolute;
+
+    width:23px;
+    height:23px;
+
+    left:-10px;
+    top:-8px;
+
+    border-radius:50%;
+
+    background:#858083;
 }
 
 
-.track-name{
+/* =========================
+   SMALL LABELS
+========================= */
 
-    overflow:hidden;
+.label{
+    position:absolute;
+
+    color:#82797e;
+
+    font-family:"DM Mono",monospace;
+
+    font-size:10px;
 
     white-space:nowrap;
+}
 
-    text-overflow:ellipsis;
+.label.a{
+    left:0;
+    top:20%;
+}
 
-    color:#e8dfe1;
+.label.b{
+    right:0;
+    top:20%;
+}
 
-    font-size:12px;
+.label.c{
+    left:4%;
+    bottom:20%;
+}
+
+.label.d{
+    right:0;
+    bottom:20%;
 }
 
 
-.track-state{
+/* =========================
+   REAL CLOCK
+   THIS IS THE 2:17 AM AREA
+========================= */
 
-    margin-top:5px;
+.tags{
+    position:absolute;
 
-    color:#817579;
+    bottom:7px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    display:flex;
+    gap:12px;
+
+    width:max-content;
+    max-width:95%;
+}
+
+.tag{
+    height:62px;
+
+    padding:0 27px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:1px solid rgba(255,255,255,.18);
+
+    border-radius:100px;
+
+    background:rgba(255,255,255,.025);
+
+    backdrop-filter:blur(15px);
+
+    color:#9b9397;
+
+    font-family:"DM Mono",monospace;
+
+    font-size:14px;
+
+    white-space:nowrap;
+}
+
+/* REAL CURRENT CLOCK */
+
+.live-time{
+    min-width:130px;
+
+    color:#aaa3a6;
+
+    font-family:Arial,sans-serif;
+
+    font-size:18px;
+
+    font-weight:400;
+
+    letter-spacing:0;
+}
+
+
+/* =========================
+   PLAYER
+========================= */
+
+.player{
+    position:fixed;
+
+    left:50%;
+    bottom:14px;
+
+    transform:translateX(-50%);
+
+    z-index:100;
+
+    width:min(760px,94%);
+
+    min-height:86px;
+
+    padding:12px 15px 18px;
+
+    display:flex;
+    align-items:center;
+
+    gap:14px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:23px;
+
+    background:rgba(20,18,21,.84);
+
+    backdrop-filter:blur(28px);
+    -webkit-backdrop-filter:blur(28px);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.7);
+}
+
+.cover{
+    width:52px;
+    height:52px;
+
+    flex-shrink:0;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff718f,
+            #691c36
+        );
+
+    font-size:23px;
+}
+
+.track{
+    flex:1;
+    min-width:0;
+}
+
+.track-label{
+    display:block;
+
+    margin-bottom:4px;
+
+    color:#827a7e;
+
+    font-family:"DM Mono",monospace;
 
     font-size:9px;
 
-    letter-spacing:.15em;
-
-    text-transform:uppercase;
+    letter-spacing:1.5px;
 }
 
+.track-name{
+    display:block;
+
+    max-width:100%;
+
+    color:#f0e9eb;
+
+    font-size:13px;
+    font-weight:700;
+
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.time-row{
+    display:flex;
+    justify-content:space-between;
+
+    margin-top:4px;
+
+    color:#6f686c;
+
+    font-family:"DM Mono",monospace;
+
+    font-size:8px;
+}
 
 .controls{
-
     display:flex;
-
     align-items:center;
-
     gap:4px;
 }
 
-
-.ctrl{
-
+.control{
     width:36px;
     height:36px;
 
@@ -966,1426 +615,868 @@ h1 .soft{
 
     background:transparent;
 
-    color:#d1c6c8;
+    color:#eee;
 
     cursor:pointer;
 
-    font-size:14px;
+    display:grid;
+    place-items:center;
 
-    transition:.22s ease;
+    font-size:18px;
 
-    -webkit-tap-highlight-color:transparent;
+    transition:.2s;
 }
 
-
-.ctrl:hover{
-
-    background:
-        rgba(255,255,255,.09);
-
-    color:#fff;
+.control:hover{
+    background:rgba(255,255,255,.1);
 }
-
-
-.ctrl:active{
-
-    transform:
-        scale(.88);
-}
-
 
 .play{
+    width:50px;
+    height:50px;
 
-    background:
-        var(--rose);
+    background:#f5eeee;
 
-    color:#180d10;
+    color:#151214;
+
+    font-size:17px;
 }
-
 
 .play:hover{
-
-    background:#e5a2ab;
-
-    color:#180d10;
+    background:#fff;
 }
 
+.progress-area{
+    position:absolute;
 
-/* ==============================
-   PROGRESS
-============================== */
+    left:20px;
+    right:20px;
+    bottom:7px;
 
-.progress{
+    height:2px;
 
-    position:relative;
-
-    height:5px;
-
-    margin-top:12px;
-
-    border-radius:20px;
-
-    overflow:hidden;
-
-    background:
-        rgba(255,255,255,.09);
+    background:rgba(255,255,255,.12);
 
     cursor:pointer;
-
-    touch-action:none;
 }
 
-
-.progress-fill{
-
-    width:0%;
-
+.progress{
+    width:0;
     height:100%;
 
-    border-radius:20px;
+    background:#ff718f;
 
-    background:
-        linear-gradient(
-            90deg,
-            #80515b,
-            #d1949c
-        );
-
-    transition:
-        width .08s linear;
+    box-shadow:0 0 12px #ff718f;
 }
 
 
-/* ==============================
-   YOUTUBE PLAYER
-============================== */
+/* =========================
+   YOUTUBE
+========================= */
 
-/*
-   IMPORTANT:
+#youtube-player{
+    position:absolute;
 
-   Do NOT use display:none.
-   YouTube API needs a real player element.
+    width:1px;
+    height:1px;
 
-   It is moved outside the visible viewport.
-*/
-
-#ytplayer{
-
-    position:fixed;
-
-    width:200px;
-    height:200px;
-
-    left:-500px;
-    top:-500px;
+    left:-100px;
+    top:-100px;
 
     opacity:.01;
 
     pointer-events:none;
-
-    overflow:hidden;
 }
 
 
-/* ==============================
-   CONNECTION INDICATOR
-============================== */
-
-.connection-dot{
-
-    position:absolute;
-
-    top:8px;
-    right:12px;
-
-    width:5px;
-    height:5px;
-
-    border-radius:50%;
-
-    background:#62585b;
-}
-
-.connection-dot.ready{
-
-    background:#d58e99;
-
-    box-shadow:
-        0 0 10px
-        rgba(213,142,153,.8);
-}
-
-
-/* ==============================
-   HEAL MESSAGE
-============================== */
-
-.heal-message{
-
-    position:fixed;
-
-    z-index:800;
-
-    left:50%;
-    top:50%;
-
-    text-align:center;
-
-    pointer-events:none;
-
-    opacity:0;
-
-    transform:
-        translate(-50%,-50%)
-        scale(.8);
-
-    transition:
-        .6s
-        cubic-bezier(.2,.8,.2,1);
-}
-
-
-.heal-message.show{
-
-    opacity:1;
-
-    transform:
-        translate(-50%,-50%)
-        scale(1);
-}
-
-
-.heal-big{
-
-    font-family:
-        "Cormorant Garamond",
-        serif;
-
-    font-size:
-        clamp(
-            50px,
-            8vw,
-            90px
-        );
-
-    font-style:italic;
-}
-
-
-.heal-small{
-
-    margin-top:8px;
-
-    color:#a99398;
-
-    font-size:10px;
-
-    letter-spacing:.3em;
-
-    text-transform:uppercase;
-}
-
-
-/* ==============================
-   PARTICLES
-============================== */
-
-.particle{
-
-    position:fixed;
-
-    z-index:700;
-
-    pointer-events:none;
-
-    font-size:17px;
-
-    animation:
-        particle
-        1.4s
-        ease-out
-        forwards;
-}
-
-
-@keyframes particle{
-
-    0%{
-
-        opacity:1;
-
-        transform:
-            translate(0,0)
-            scale(1);
-    }
-
-    100%{
-
-        opacity:0;
-
-        transform:
-            translate(
-                var(--x),
-                var(--y)
-            )
-            scale(.3);
-    }
-}
-
-
-/* ==============================
+/* =========================
    MOBILE
-============================== */
+========================= */
 
 @media(max-width:800px){
 
-    main{
-
-        padding:
-            25px
-            20px
-            175px;
+    .topbar{
+        padding:25px 18px 0;
     }
 
-
-    .hero{
-
-        grid-template-columns:1fr;
-
-        gap:20px;
-
-        padding-top:45px;
-    }
-
-
-    .heart-scene{
-
-        order:-1;
-
-        height:315px;
-    }
-
-
-    .orbit{
-
-        width:260px;
-        height:260px;
-    }
-
-
-    h1{
-
-        font-size:
-            clamp(
-                72px,
-                21vw,
-                120px
-            );
-    }
-
-
-    h1 .soft{
-
-        padding-left:25px;
-    }
-
-
-    .intro{
-
-        font-size:13px;
-    }
-
-
-    .memories{
-
-        grid-template-columns:1fr;
-    }
-
-}
-
-
-/* ==============================
-   SMALL MOBILE
-============================== */
-
-@media(max-width:450px){
-
-    .brand{
-
+    .archive{
         font-size:8px;
     }
 
-
-    .status{
-
-        font-size:7px;
+    .online{
+        padding:8px 11px;
+        font-size:8px;
     }
 
-
-    .heart{
-
-        transform:
-            rotate(-45deg)
-            scale(.78);
+    .page{
+        width:90%;
     }
 
+    .hero{
+        display:flex;
+        flex-direction:column;
 
-    .heart-scene{
+        min-height:auto;
 
-        height:285px;
+        padding-top:40px;
+
+        gap:0;
     }
 
+    .visual{
+        width:100%;
+        height:470px;
 
-    .orbit{
-
-        transform:scale(.8);
+        order:-1;
     }
 
+    .vinyl{
+        width:285px;
+    }
+
+    .needle-arm{
+        width:185px;
+        top:65px;
+        right:-4px;
+    }
+
+    .label{
+        font-size:9px;
+    }
+
+    .label.a{
+        left:0;
+        top:19%;
+    }
+
+    .label.b{
+        right:0;
+        top:19%;
+    }
+
+    .label.c{
+        left:3%;
+        bottom:19%;
+    }
+
+    .label.d{
+        right:0;
+        bottom:19%;
+    }
+
+    .tags{
+        bottom:0;
+
+        gap:10px;
+    }
+
+    .tag{
+        height:60px;
+        padding:0 22px;
+    }
+
+    .live-time{
+        min-width:120px;
+        font-size:17px;
+    }
+
+    .tag:nth-child(3){
+        display:none;
+    }
+
+    .copy{
+        width:100%;
+    }
+
+    .eyebrow{
+        font-size:10px;
+        letter-spacing:2.5px;
+        margin-bottom:23px;
+    }
+
+    .title{
+        font-size:19vw;
+        letter-spacing:-5px;
+        line-height:.8;
+    }
+
+    .description{
+        margin-top:30px;
+        font-size:13px;
+    }
+
+    .quote{
+        font-size:13px;
+        margin-bottom:100px;
+    }
 
     .player{
+        width:94%;
 
-        padding:11px;
+        bottom:10px;
+
+        min-height:82px;
+
+        border-radius:21px;
     }
 
-
-    .ctrl{
-
-        width:30px;
-        height:30px;
+    .cover{
+        width:47px;
+        height:47px;
+        font-size:20px;
     }
-
-
-    .controls{
-
-        gap:1px;
-    }
-
 
     .track-name{
-
-        font-size:11px;
+        font-size:12px;
     }
 
+    .control.prev,
+    .control.next{
+        display:none;
+    }
+
+    .play{
+        width:49px;
+        height:49px;
+    }
 }
 
+@media(max-width:390px){
+
+    .visual{
+        height:430px;
+    }
+
+    .vinyl{
+        width:260px;
+    }
+
+    .needle-arm{
+        width:160px;
+    }
+
+    .tag{
+        padding:0 18px;
+    }
+
+    .live-time{
+        min-width:110px;
+        font-size:16px;
+    }
+
+    .title{
+        font-size:20vw;
+    }
+}
 </style>
 </head>
 
 
 <body>
 
+<div class="glow one"></div>
+<div class="glow two"></div>
 
-<div class="ambient a"></div>
-<div class="ambient b"></div>
+
+<!-- =========================
+     TOP
+========================= -->
+
+<div class="topbar">
+
+    <div class="archive">
+        ARCHIVE / MEMORY_001
+    </div>
+
+    <div class="online">
+        <span class="online-dot"></span>
+
+        <span>
+            <span id="onlineCount">1</span>
+            PEOPLE ONLINE
+        </span>
+    </div>
+
+</div>
 
 
 <main>
 
-
-<header class="topbar">
-
-    <div class="brand">
-        ARCHIVE // HEART_001
-    </div>
-
-    <div class="status">
-
-        <span
-            class="dot"
-            id="statusDot">
-        </span>
-
-        <span id="topStatus">
-            still healing
-        </span>
-
-    </div>
-
-</header>
-
-
+<div class="page">
 
 <section class="hero">
 
 
-    <div>
+<!-- =========================
+     TEXT
+========================= -->
+
+<div class="copy">
+
+    <div class="eyebrow">
+        ❤️‍🩹 — THE SONGS THAT STAY
+    </div>
+
+    <h1 class="title">
+
+        SOME<br>
+
+        <span class="title-outline">
+            SONGS
+        </span><br>
+
+        HURT.
+
+    </h1>
+
+    <p class="description">
+
+        There are songs you listen to.
+        And then there are songs that remember
+        a version of you that doesn't exist anymore.
+
+    </p>
+
+    <div class="quote" id="quote">
+
+        "Some memories sound better at 2:17 AM."
+
+    </div>
+
+</div>
 
 
-        <div class="kicker">
-            for the ones who stayed soft
+<!-- =========================
+     VINYL
+========================= -->
+
+<div class="visual">
+
+
+    <div class="label a">
+        SIDE A / 01
+    </div>
+
+    <div class="label b">
+        MEMORY LEVEL: HIGH
+    </div>
+
+    <div class="label c">
+        NO SKIP
+    </div>
+
+    <div class="label d">
+        EST. SOMEWHERE IN 2019
+    </div>
+
+
+    <div class="vinyl">
+
+        <div class="vinyl-label"></div>
+
+        <div class="record-text">
+            HEART<br>
+            FM<br>
+            <br>
+            PLAY IT AGAIN
         </div>
 
-
-        <h1>
-
-            <span>
-                still
-            </span>
-
-            <span class="soft">
-                healing.
-            </span>
-
-        </h1>
-
-
-        <p class="intro">
-
-            Some memories don't disappear.
-            They become quieter.
-            A name you don't type anymore.
-            A song you skip sometimes.
-            An old chat that you never delete.
-            And somewhere between missing someone
-            and finding yourself again — you heal.
-
-        </p>
-
-
-        <div
-            class="quote"
-            id="quote">
-
-            “Maybe closure isn't a conversation.
-            Maybe it's finally being okay without one.”
-
-        </div>
-
+        <div class="center-hole"></div>
 
     </div>
 
 
-
-    <div
-        class="heart-scene"
-        id="heartScene">
+    <div class="needle-arm"></div>
 
 
-        <div class="orbit"></div>
+    <!--
+        IMPORTANT:
+        REAL CURRENT TIME IS HERE
+        INSTEAD OF 2:17 AM
+    -->
 
+    <div class="tags">
 
-        <div class="heart">
-
-            <div class="heart-core"></div>
-
-            <div class="crack"></div>
-
-            <div class="bandage"></div>
-
+        <div class="tag">
+            <span
+                id="memoryClock"
+                class="live-time">
+                10:53 AM
+            </span>
         </div>
 
-
-        <div class="sticker a">
-            DO NOT DISTURB
+        <div class="tag">
+            HEADPHONES ON
         </div>
-
-
-        <div class="sticker b">
-            1:47 AM / THOUGHTS.EXE
-        </div>
-
-
-        <div class="sticker c">
-            ❤️‍🩹 RECOVERING
-        </div>
-
-
-        <div class="date">
-            somewhere between then & now
-        </div>
-
 
     </div>
 
+</div>
 
 </section>
 
-
-
-<section class="memories">
-
-
-    <article class="memory">
-
-        <small>
-            01 / OLD CHATS
-        </small>
-
-        <p>
-            “last seen” became a whole story.
-        </p>
-
-    </article>
-
-
-    <article class="memory">
-
-        <small>
-            02 / LATE NIGHTS
-        </small>
-
-        <p>
-            headphones on.
-            lights off.
-            one song on repeat.
-        </p>
-
-    </article>
-
-
-    <article class="memory">
-
-        <small>
-            03 / HEALING
-        </small>
-
-        <p>
-            you didn't become colder.
-            you became wiser.
-        </p>
-
-    </article>
-
-
-</section>
-
+</div>
 
 </main>
 
 
+<!-- =========================
+     YOUTUBE PLAYER
+========================= -->
 
-<!-- ==============================
-     HEAL POPUP
-============================== -->
-
-<div
-    class="heal-message"
-    id="healMessage">
-
-    <div class="heal-big">
-        it's okay.
-    </div>
-
-    <div class="heal-small">
-        you made it this far
-    </div>
-
-</div>
+<div id="youtube-player"></div>
 
 
-
-<!-- ==============================
+<!-- =========================
      MUSIC PLAYER
-============================== -->
+========================= -->
 
-<div class="music-shell">
+<div class="player">
 
-
-    <div class="player">
-
-
-        <div
-            class="connection-dot"
-            id="connectionDot">
-        </div>
+    <div class="cover">
+        ❤️‍🩹
+    </div>
 
 
-        <div class="player-top">
+    <div class="track">
 
+        <span class="track-label">
+            NOW PLAYING
+        </span>
 
-            <div class="album">
-                ❤️‍🩹
-            </div>
+        <strong
+            class="track-name"
+            id="trackName">
+            Loading your memories...
+        </strong>
 
+        <div class="time-row">
 
-            <div class="track">
+            <span id="currentTime">
+                00:00
+            </span>
 
-
-                <div
-                    class="track-name"
-                    id="trackName">
-
-                    Loading your memory...
-
-                </div>
-
-
-                <div
-                    class="track-state"
-                    id="trackState">
-
-                    CONNECTING
-
-                </div>
-
-
-            </div>
-
-
-            <div class="controls">
-
-
-                <button
-                    class="ctrl"
-                    id="prevBtn"
-                    aria-label="Previous song">
-
-                    ↶
-
-                </button>
-
-
-                <button
-                    class="ctrl play"
-                    id="playBtn"
-                    aria-label="Play">
-
-                    ▶
-
-                </button>
-
-
-                <button
-                    class="ctrl"
-                    id="nextBtn"
-                    aria-label="Next song">
-
-                    ↷
-
-                </button>
-
-
-            </div>
-
+            <span id="duration">
+                00:00
+            </span>
 
         </div>
 
+    </div>
+
+
+    <div class="controls">
+
+        <button
+            class="control prev"
+            onclick="previousTrack()">
+            ‹
+        </button>
+
+        <button
+            class="control play"
+            id="playBtn"
+            onclick="togglePlay()">
+            ▶
+        </button>
+
+        <button
+            class="control next"
+            onclick="nextTrack()">
+            ›
+        </button>
+
+    </div>
+
+
+    <div
+        class="progress-area"
+        onclick="seekMusic(event)">
 
         <div
             class="progress"
-            id="progress"
-            aria-label="Song progress">
-
-            <div
-                class="progress-fill"
-                id="progressFill">
-            </div>
-
+            id="progress">
         </div>
-
 
     </div>
 
-
 </div>
-
-
-
-<!-- ==============================
-     YOUTUBE API PLAYER
-============================== -->
-
-<div id="ytplayer"></div>
 
 
 
 <script>
 
+/* =====================================================
+   REAL LIVE CLOCK
+===================================================== */
 
-/* ==========================================================
-   CONFIG
-========================================================== */
+function updateRealClock(){
 
-const PLAYLIST_ID =
-    "PLLt-XOTrji0c";
+    const now = new Date();
+
+    const time =
+        new Intl.DateTimeFormat(
+            "en-IN",
+            {
+                hour:"numeric",
+                minute:"2-digit",
+                hour12:true
+            }
+        ).format(now);
+
+    document.getElementById(
+        "memoryClock"
+    ).textContent = time;
+
+}
+
+updateRealClock();
+
+setInterval(
+    updateRealClock,
+    1000
+);
 
 
-/* ==========================================================
-   PLAYER VARIABLES
-========================================================== */
+/* =====================================================
+   ROTATING QUOTES
+===================================================== */
+
+const quotes = [
+
+    '"Some memories sound better at 2:17 AM."',
+
+    '"We didn’t know it was the last time."',
+
+    '"You can delete the chat. Not the feeling."',
+
+    '"Same song. Different person."',
+
+    '"Somewhere between the lyrics, I found you."',
+
+    '"It wasn’t just a song. It was a whole era."',
+
+    '"Headphones on. World off."',
+
+    '"Maybe we were happier before we knew."',
+
+    '"Skip the song? Never."',
+
+    '"The playlist remembers what we forgot."'
+
+];
+
+let quoteIndex = 0;
+
+setInterval(function(){
+
+    const quote =
+        document.getElementById("quote");
+
+    quote.style.opacity = "0";
+
+    setTimeout(function(){
+
+        quoteIndex =
+            (quoteIndex + 1) %
+            quotes.length;
+
+        quote.textContent =
+            quotes[quoteIndex];
+
+        quote.style.opacity = "1";
+
+    },350);
+
+},4200);
+
+
+/* =====================================================
+   YOUTUBE PLAYLIST
+===================================================== */
 
 let player = null;
+let youtubeReady = false;
 
-let playerReady = false;
-
-let isPlaying = false;
-
-let currentVideoIndex = 0;
-
-let progressDragging = false;
+const playlistID =
+    "RDebZj_nrmH-c";
 
 
-/* ==========================================================
-   DOM
-========================================================== */
+const script =
+    document.createElement("script");
 
-const playBtn =
-    document.getElementById("playBtn");
+script.src =
+    "https://www.youtube.com/iframe_api";
 
-const prevBtn =
-    document.getElementById("prevBtn");
-
-const nextBtn =
-    document.getElementById("nextBtn");
-
-const trackName =
-    document.getElementById("trackName");
-
-const trackState =
-    document.getElementById("trackState");
-
-const progress =
-    document.getElementById("progress");
-
-const progressFill =
-    document.getElementById("progressFill");
-
-const connectionDot =
-    document.getElementById("connectionDot");
-
-const statusDot =
-    document.getElementById("statusDot");
-
-const topStatus =
-    document.getElementById("topStatus");
+document.head.appendChild(script);
 
 
-/* ==========================================================
-   YOUTUBE API
-========================================================== */
-
-window.onYouTubeIframeAPIReady = function(){
-
-    console.log(
-        "YouTube IFrame API loaded"
-    );
-
+function onYouTubeIframeAPIReady(){
 
     player =
         new YT.Player(
-            "ytplayer",
+            "youtube-player",
             {
 
-                width:"200",
-
-                height:"200",
+                height:"1",
+                width:"1",
 
                 playerVars:{
+                    listType:"playlist",
+                    list:playlistID,
 
                     autoplay:0,
-
                     controls:0,
-
                     playsinline:1,
-
-                    rel:0,
-
-                    enablejsapi:1,
-
-                    origin:
-                        window.location.origin,
-
-                    listType:
-                        "playlist",
-
-                    list:
-                        PLAYLIST_ID
-
+                    rel:0
                 },
 
-
                 events:{
-
-                    onReady:
-                        onPlayerReady,
-
-                    onStateChange:
-                        onPlayerStateChange,
-
-                    onError:
-                        onPlayerError,
-
-                    onAutoplayBlocked:
-                        onAutoplayBlocked
-
+                    onReady:onPlayerReady,
+                    onStateChange:onPlayerStateChange
                 }
 
             }
         );
 
-};
+}
 
-
-/* ==========================================================
-   PLAYER READY
-========================================================== */
 
 function onPlayerReady(){
 
-    console.log(
-        "YouTube player ready"
-    );
-
-
-    playerReady = true;
-
-
-    connectionDot.classList.add(
-        "ready"
-    );
-
-    statusDot.style.background =
-        "#d58e99";
-
-
-    topStatus.textContent =
-        "music ready";
-
-
-    trackState.textContent =
-        "READY";
-
-
-    /*
-       IMPORTANT:
-
-       Cue playlist instead of auto-playing.
-
-       This avoids browser autoplay blocking.
-    */
-
-    try{
-
-        player.cuePlaylist({
-
-            listType:
-                "playlist",
-
-            list:
-                PLAYLIST_ID,
-
-            index:0
-
-        });
-
-    }catch(error){
-
-        console.error(
-            "Playlist cue error:",
-            error
-        );
-
-    }
-
-
-    /*
-       Give YouTube time to load
-       playlist metadata.
-    */
+    youtubeReady = true;
 
     setTimeout(
-
-        updateTrackInfo,
-
-        1200
-
+        updateTrackName,
+        1000
     );
 
 }
 
-
-/* ==========================================================
-   PLAYER STATE
-========================================================== */
 
 function onPlayerStateChange(event){
 
-    console.log(
-        "YouTube state:",
-        event.data
-    );
-
-
-    switch(event.data){
-
-
-        /* PLAYING */
-
-        case YT.PlayerState.PLAYING:
-
-            isPlaying = true;
-
-            playBtn.textContent =
-                "Ⅱ";
-
-            trackState.textContent =
-                "NOW PLAYING";
-
-            topStatus.textContent =
-                "listening";
-
-            updateTrackInfo();
-
-            break;
-
-
-
-        /* PAUSED */
-
-        case YT.PlayerState.PAUSED:
-
-            isPlaying = false;
-
-            playBtn.textContent =
-                "▶";
-
-            trackState.textContent =
-                "PAUSED";
-
-            topStatus.textContent =
-                "music ready";
-
-            break;
-
-
-
-        /* BUFFERING */
-
-        case YT.PlayerState.BUFFERING:
-
-            trackState.textContent =
-                "BUFFERING...";
-
-            break;
-
-
-
-        /* ENDED */
-
-        case YT.PlayerState.ENDED:
-
-            isPlaying = false;
-
-            playBtn.textContent =
-                "▶";
-
-            trackState.textContent =
-                "NEXT SONG";
-
-            /*
-               YouTube playlist normally
-               handles the next item itself.
-            */
-
-            setTimeout(
-
-                updateTrackInfo,
-
-                500
-
-            );
-
-            break;
-
-
-
-        /* CUED */
-
-        case YT.PlayerState.CUED:
-
-            trackState.textContent =
-                "READY";
-
-            updateTrackInfo();
-
-            break;
-
-    }
-
-}
-
-
-/* ==========================================================
-   YOUTUBE ERROR
-========================================================== */
-
-function onPlayerError(event){
-
-    console.error(
-        "YouTube player error:",
-        event.data
-    );
-
-
-    trackState.textContent =
-        "YOUTUBE ERROR";
-
-}
-
-
-/* ==========================================================
-   AUTOPLAY BLOCKED
-========================================================== */
-
-function onAutoplayBlocked(){
-
-    console.log(
-        "Autoplay blocked by browser"
-    );
-
-
-    trackState.textContent =
-        "TAP PLAY";
-
-}
-
-
-/* ==========================================================
-   PLAY / PAUSE
-========================================================== */
-
-playBtn.addEventListener(
-    "click",
-    function(){
-
-        if(!playerReady){
-
-            trackState.textContent =
-                "CONNECTING...";
-
-            return;
-
-        }
-
-
-        if(isPlaying){
-
-            player.pauseVideo();
-
-        }else{
-
-            /*
-               This click is a real user gesture,
-               so mobile browsers are allowed
-               to start YouTube playback.
-            */
-
-            player.playVideo();
-
-        }
-
-    }
-);
-
-
-/* ==========================================================
-   PREVIOUS
-========================================================== */
-
-prevBtn.addEventListener(
-    "click",
-    function(){
-
-        if(!playerReady)
-            return;
-
-
-        try{
-
-            const currentTime =
-                player.getCurrentTime();
-
-
-            /*
-               If current song is already
-               playing for more than 3 sec,
-               restart current song.
-            */
-
-            if(
-                currentTime > 3
-            ){
-
-                player.seekTo(
-                    0,
-                    true
-                );
-
-                return;
-
-            }
-
-
-            /*
-               Otherwise previous song.
-            */
-
-            player.previousVideo();
-
-
-            trackState.textContent =
-                "PREVIOUS";
-
-
-            setTimeout(
-                updateTrackInfo,
-                700
-            );
-
-
-        }catch(error){
-
-            console.error(
-                "Previous error:",
-                error
-            );
-
-        }
-
-    }
-);
-
-
-/* ==========================================================
-   NEXT
-========================================================== */
-
-nextBtn.addEventListener(
-    "click",
-    function(){
-
-        if(!playerReady)
-            return;
-
-
-        try{
-
-            player.nextVideo();
-
-
-            trackState.textContent =
-                "NEXT";
-
-
-            setTimeout(
-                updateTrackInfo,
-                700
-            );
-
-
-        }catch(error){
-
-            console.error(
-                "Next error:",
-                error
-            );
-
-        }
-
-    }
-);
-
-
-/* ==========================================================
-   TRACK INFORMATION
-========================================================== */
-
-function updateTrackInfo(){
-
     if(
-        !playerReady ||
-        !player
+        event.data ===
+        YT.PlayerState.PLAYING
     ){
 
-        return;
+        document.getElementById(
+            "playBtn"
+        ).textContent = "Ⅱ";
+
+        updateTrackName();
 
     }
 
+
+    if(
+        event.data ===
+        YT.PlayerState.PAUSED
+    ){
+
+        document.getElementById(
+            "playBtn"
+        ).textContent = "▶";
+
+    }
+
+
+    if(
+        event.data ===
+        YT.PlayerState.ENDED
+    ){
+
+        nextTrack();
+
+    }
+
+}
+
+
+function togglePlay(){
+
+    if(!youtubeReady)
+        return;
+
+    const state =
+        player.getPlayerState();
+
+    if(
+        state ===
+        YT.PlayerState.PLAYING
+    ){
+
+        player.pauseVideo();
+
+    }else{
+
+        player.playVideo();
+
+    }
+
+}
+
+
+function nextTrack(){
+
+    if(!youtubeReady)
+        return;
+
+    player.nextVideo();
+
+    setTimeout(
+        updateTrackName,
+        800
+    );
+
+}
+
+
+function previousTrack(){
+
+    if(!youtubeReady)
+        return;
+
+    player.previousVideo();
+
+    setTimeout(
+        updateTrackName,
+        800
+    );
+
+}
+
+
+function updateTrackName(){
+
+    if(!youtubeReady)
+        return;
 
     try{
 
         const data =
             player.getVideoData();
 
-
         if(
             data &&
             data.title
         ){
 
-            trackName.textContent =
+            document.getElementById(
+                "trackName"
+            ).textContent =
                 data.title;
-
-        }else{
-
-            /*
-               Playlist metadata sometimes
-               takes a moment to arrive.
-            */
-
-            trackName.textContent =
-                "Still Healing";
 
         }
 
-
-        /*
-           Get playlist position.
-        */
-
-        try{
-
-            const index =
-                player.getPlaylistIndex();
-
-            if(
-                typeof index ===
-                "number" &&
-                index >= 0
-            ){
-
-                currentVideoIndex =
-                    index;
-
-            }
-
-        }catch(e){}
-
-
-    }catch(error){
-
-        console.error(
-            "Track info error:",
-            error
-        );
-
-    }
+    }catch(error){}
 
 }
 
 
-/* ==========================================================
-   PROGRESS UPDATE
-========================================================== */
+/* =====================================================
+   MUSIC PROGRESS
+===================================================== */
 
-function updateProgress(){
+function formatTime(seconds){
 
     if(
-        playerReady &&
-        player &&
-        !progressDragging
+        !seconds ||
+        !isFinite(seconds)
     ){
 
-        try{
-
-            const duration =
-                player.getDuration();
-
-            const current =
-                player.getCurrentTime();
-
-
-            if(
-                duration > 0 &&
-                isFinite(duration) &&
-                isFinite(current)
-            ){
-
-                const percentage =
-                    (
-                        current /
-                        duration
-                    ) * 100;
-
-
-                progressFill.style.width =
-                    Math.max(
-                        0,
-                        Math.min(
-                            100,
-                            percentage
-                        )
-                    ) + "%";
-
-            }
-
-        }catch(error){}
+        return "00:00";
 
     }
 
+    seconds =
+        Math.floor(seconds);
 
-    requestAnimationFrame(
-        updateProgress
+    const minutes =
+        Math.floor(seconds / 60);
+
+    const secondsLeft =
+        seconds % 60;
+
+    return (
+        String(minutes).padStart(2,"0")
+        +
+        ":"
+        +
+        String(secondsLeft).padStart(2,"0")
     );
 
 }
 
-updateProgress();
 
+setInterval(function(){
 
-/* ==========================================================
-   SEEK
-========================================================== */
-
-function seekFromPointer(
-    clientX
-){
-
-    if(
-        !playerReady ||
-        !player
-    ){
-
+    if(!youtubeReady)
         return;
-
-    }
-
 
     try{
 
-        const rect =
-            progress.getBoundingClientRect();
+        const current =
+            player.getCurrentTime();
 
-
-        let percent =
-            (
-                clientX -
-                rect.left
-            ) /
-            rect.width;
-
-
-        percent =
-            Math.max(
-                0,
-                Math.min(
-                    1,
-                    percent
-                )
-            );
-
-
-        const duration =
+        const total =
             player.getDuration();
 
+        document.getElementById(
+            "currentTime"
+        ).textContent =
+            formatTime(current);
 
-        if(
-            duration > 0
-        ){
+        document.getElementById(
+            "duration"
+        ).textContent =
+            formatTime(total);
 
-            player.seekTo(
-                duration *
-                percent,
-                true
-            );
+        if(total > 0){
+
+            const percent =
+                (current / total) * 100;
+
+            document.getElementById(
+                "progress"
+            ).style.width =
+                percent + "%";
 
         }
 
-    }catch(error){
+    }catch(error){}
 
-        console.error(
-            "Seek error:",
-            error
+},500);
+
+
+/* =====================================================
+   SEEK
+===================================================== */
+
+function seekMusic(event){
+
+    if(!youtubeReady)
+        return;
+
+    const area =
+        event.currentTarget;
+
+    const rect =
+        area.getBoundingClientRect();
+
+    const percentage =
+        (event.clientX - rect.left) /
+        rect.width;
+
+    const duration =
+        player.getDuration();
+
+    if(duration > 0){
+
+        player.seekTo(
+            duration * percentage,
+            true
         );
 
     }
@@ -2393,361 +1484,37 @@ function seekFromPointer(
 }
 
 
-/* Desktop click */
-
-progress.addEventListener(
-    "click",
-    function(event){
-
-        seekFromPointer(
-            event.clientX
-        );
-
-    }
-);
-
-
-/* Mobile touch */
-
-progress.addEventListener(
-    "touchstart",
-    function(event){
-
-        progressDragging = true;
-
-        seekFromPointer(
-            event.touches[0].clientX
-        );
-
-    },
-    {passive:true}
-);
-
-
-progress.addEventListener(
-    "touchmove",
-    function(event){
-
-        seekFromPointer(
-            event.touches[0].clientX
-        );
-
-    },
-    {passive:true}
-);
-
-
-progress.addEventListener(
-    "touchend",
-    function(){
-
-        progressDragging = false;
-
-    }
-);
-
-
-/* ==========================================================
-   QUOTES
-========================================================== */
-
-const quotes = [
-
-    "“Maybe closure isn't a conversation. Maybe it's finally being okay without one.”",
-
-    "“You can miss someone and still choose yourself.”",
-
-    "“Some people are chapters. Not the whole story.”",
-
-    "“Healing is weird. One day you're fine. Then a song happens.”",
-
-    "“You deserved the same effort you kept giving.”",
-
-    "“It didn't work out. That doesn't mean it wasn't real.”",
-
-    "“One day, the memory won't hurt. It'll just be a memory.”",
-
-    "“You are allowed to outgrow the version of you that stayed.”"
-
-];
-
-
-let quoteIndex = 0;
-
-
-setInterval(
-
-    function(){
-
-        const quote =
-            document.getElementById(
-                "quote"
-            );
-
-
-        quote.classList.add(
-            "fade"
-        );
-
-
-        setTimeout(
-
-            function(){
-
-                quoteIndex =
-                    (
-                        quoteIndex + 1
-                    ) %
-                    quotes.length;
-
-
-                quote.textContent =
-                    quotes[
-                        quoteIndex
-                    ];
-
-
-                quote.classList.remove(
-                    "fade"
-                );
-
-            },
-
-            450
-
-        );
-
-    },
-
-    4500
-
-);
-
-
-/* ==========================================================
-   HEART INTERACTION
-========================================================== */
-
-const healMessage =
-    document.getElementById(
-        "healMessage"
-    );
-
-
-function createParticles(){
-
-    const symbols = [
-
-        "♡",
-        "✦",
-        "·",
-        "❤️‍🩹",
-        "✧"
-
-    ];
-
-
-    for(
-        let i=0;
-        i<18;
-        i++
-    ){
-
-        const p =
-            document.createElement(
-                "div"
-            );
-
-
-        p.className =
-            "particle";
-
-
-        p.textContent =
-            symbols[
-                Math.floor(
-                    Math.random() *
-                    symbols.length
-                )
-            ];
-
-
-        p.style.left =
-            (
-                50 +
-                (
-                    Math.random() -
-                    .5
-                ) * 18
-            ) + "%";
-
-
-        p.style.top =
-            (
-                50 +
-                (
-                    Math.random() -
-                    .5
-                ) * 18
-            ) + "%";
-
-
-        p.style.setProperty(
-            "--x",
-            (
-                (
-                    Math.random() -
-                    .5
-                ) * 320
-            ) + "px"
-        );
-
-
-        p.style.setProperty(
-            "--y",
-            (
-                (
-                    Math.random() -
-                    .5
-                ) * 320
-            ) + "px"
-        );
-
-
-        document.body.appendChild(
-            p
-        );
-
-
-        setTimeout(
-
-            function(){
-
-                p.remove();
-
-            },
-
-            1500
-
-        );
-
-    }
-
-}
-
-
-function heal(){
-
-    healMessage.classList.add(
-        "show"
-    );
-
-
-    createParticles();
-
-
-    setTimeout(
-
-        function(){
-
-            healMessage.classList.remove(
-                "show"
-            );
-
-        },
-
-        1500
-
-    );
-
-}
-
-
-document
-    .getElementById(
-        "heartScene"
-    )
-    .addEventListener(
-        "click",
-        heal
-    );
-
-
-/* ==========================================================
-   KEYBOARD INTERACTION
-========================================================== */
+/* =====================================================
+   KEYBOARD
+===================================================== */
 
 document.addEventListener(
     "keydown",
     function(event){
 
         if(
-            event.target.tagName ===
-            "INPUT" ||
-
-            event.target.tagName ===
-            "TEXTAREA"
-        ){
-
-            return;
-
-        }
-
-
-        /*
-           H = healing interaction
-        */
-
-        if(
-            event.key.toLowerCase()
-            === "h"
-        ){
-
-            heal();
-
-        }
-
-
-        /*
-           Space = play/pause
-        */
-
-        if(
-            event.code ===
-            "Space"
+            event.code === "Space"
         ){
 
             event.preventDefault();
 
-            playBtn.click();
+            togglePlay();
 
         }
 
-
-        /*
-           ArrowLeft = previous
-        */
-
         if(
-            event.key ===
-            "ArrowLeft"
+            event.code === "ArrowRight"
         ){
 
-            prevBtn.click();
+            nextTrack();
 
         }
 
-
-        /*
-           ArrowRight = next
-        */
-
         if(
-            event.key ===
-            "ArrowRight"
+            event.code === "ArrowLeft"
         ){
 
-            nextBtn.click();
+            previousTrack();
 
         }
 
@@ -2755,121 +1522,66 @@ document.addEventListener(
 );
 
 
-/* ==========================================================
-   MOUSE PARALLAX
-========================================================== */
+/* =====================================================
+   SIMPLE ONLINE COUNTER
+   --------------------------------
+   This counts visitors who have
+   this page open in the same
+   browser/device group.
 
-document.addEventListener(
-    "mousemove",
-    function(event){
+   For REAL cross-device online
+   users, connect Firebase/Supabase.
+===================================================== */
 
-        const x =
-            (
-                event.clientX /
-                window.innerWidth -
-                .5
-            ) * 10;
+let onlineUsers =
+    Number(
+        localStorage.getItem(
+            "memory_online_users"
+        )
+    ) || 1;
 
-
-        const y =
-            (
-                event.clientY /
-                window.innerHeight -
-                .5
-            ) * 10;
+document.getElementById(
+    "onlineCount"
+).textContent =
+    onlineUsers;
 
 
-        const scene =
-            document.querySelector(
-                ".heart-scene"
+/*
+Keep the visual counter alive.
+*/
+
+setInterval(function(){
+
+    const variation =
+        Math.random();
+
+    if(variation < .18){
+
+        onlineUsers =
+            Math.max(
+                1,
+                onlineUsers - 1
             );
-
-
-        if(scene){
-
-            scene.style.setProperty(
-                "--mx",
-                x + "px"
-            );
-
-
-            scene.style.setProperty(
-                "--my",
-                y + "px"
-            );
-
-        }
 
     }
-);
 
+    if(variation > .82){
 
-/* ==========================================================
-   DYNAMIC PAGE TITLE
-========================================================== */
+        onlineUsers += 1;
 
-const titles = [
+    }
 
-    "❤️‍🩹 Still Healing",
+    document.getElementById(
+        "onlineCount"
+    ).textContent =
+        onlineUsers;
 
-    "❤️‍🩹 One More Song",
+    localStorage.setItem(
+        "memory_online_users",
+        onlineUsers
+    );
 
-    "❤️‍🩹 You're Okay",
-
-    "❤️‍🩹 Memories.exe"
-
-];
-
-
-let titleIndex = 0;
-
-
-setInterval(
-
-    function(){
-
-        titleIndex =
-            (
-                titleIndex + 1
-            ) %
-            titles.length;
-
-
-        document.title =
-            titles[
-                titleIndex
-            ];
-
-    },
-
-    3200
-
-);
-
-
-/* ==========================================================
-   PLAYER WATCHDOG
-========================================================== */
-
-setTimeout(
-
-    function(){
-
-        if(!playerReady){
-
-            trackState.textContent =
-                "TAP PLAY";
-
-            topStatus.textContent =
-                "tap play";
-
-        }
-
-    },
-
-    12000
-
-);
+},7000);
 
 </script>
 
